@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi San Valentín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #ffe4e9;
+            --main-pink: #ff8fab;
+            --dark-pink: #fb6f92;
+            --text-color: #7209b7;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; font-family: 'Poppins', sans-serif;
+            background-color: var(--pink-bg); overflow-x: hidden;
+        }
+
+        /* --- Pantalla de Carga --- */
+        #loader {
+            position: fixed; width: 100%; height: 100%;
+            background: white; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 999;
+        }
+
+        .heart-loader {
+            width: 100px; height: 100px;
+            background-color: var(--main-pink);
+            position: relative; transform: rotate(45deg);
+            animation: beat 0.8s infinite;
+        }
+
+        .heart-loader::before, .heart-loader::after {
+            content: ""; width: 100px; height: 100px;
+            background-color: var(--main-pink);
+            border-radius: 50%; position: absolute;
+        }
+        .heart-loader::before { left: -50px; }
+        .heart-loader::after { top: -50px; }
+
+        @keyframes beat {
+            0% { transform: scale(1) rotate(45deg); }
+            50% { transform: scale(1.1) rotate(45deg); }
+            100% { transform: scale(1) rotate(45deg); }
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            display: none; padding: 20px;
+            max-width: 400px; margin: auto;
+            text-align: center;
+        }
+
+        .page { display: none; background: white; border: 4px double var(--main-pink); padding: 20px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-top: 20px; }
+        .active { display: block; animation: fadeIn 1s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { font-family: 'Playfair Display', serif; color: var(--dark-pink); }
+        .cursive { font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: var(--dark-pink); }
+
+        .coupon { border: 2px dashed red; background: #fff1f1; margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .grid-reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .reason-box { border: 1px solid var(--main-pink); padding: 10px; font-size: 0.8rem; border-radius: 5px; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+        
+        /* --- ESTILOS DE MOMENTOS (FOTOS Y VIDEO) --- */
+        .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .gallery-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 2px solid var(--main-pink); }
+        video { width: 100%; border-radius: 10px; border: 2px solid var(--main-pink); margin-top: 10px; }
+
+        .btn-resp { display: block; width: 100%; padding: 15px; margin: 10px 0; border: 2px solid var(--dark-pink); border-radius: 25px; background: white; color: var(--dark-pink); font-weight: bold; text-decoration: none; cursor: pointer; }
+        .btn-nav { background: var(--main-pink); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="heart-loader"></div>
+        <p style="margin-top: 60px; color: var(--dark-pink);">Analizando nuestra química...</p>
+    </div>
+
+    <div class="container" id="main-content">
+        
+        <div class="page active" id="p1">
+            <p class="cursive">EDICIÓN ESPECIAL - FEBRERO 2026</p>
+            <h1>Will you be my Valentine?</h1>
+            <p>Distribución exclusiva para: <br><strong>Laura Isabela Rodríguez Gutiérrez</strong></p>
+            <hr>
+            <p>Después de que el mundo hiciera su magia y los caminos se cruzaran, quedó claro algo: quiero vivir este 14 de febrero contigo.</p>
+            <div class="coupon">CUPÓN PARA: Una cita sorpresa</div>
+            <button class="btn-nav" onclick="nextPage(2)">PÁG. SIGUIENTE</button>
+        </div>
+
+        <div class="page" id="p2">
+            <h1>6 Razones</h1>
+            <p>por las que eres mi elección perfecta</p>
+            <div class="grid-reasons">
+                <div class="reason-box">1. Tienes la sonrisa más linda del universo.</div>
+                <div class="reason-box">2. Haces latir mi corazón rápido cada que te veo.</div>
+                <div class="reason-box">3. Cualquier día es especial contigo.</div>
+                <div class="reason-box">4. Eres mi persona favorita y siempre lo serás.</div>
+                <div class="reason-box">5. No imagino a nadie más a mi lado que solo a ti.</div>
+                <div class="reason-box">6. Eres mi chica ideal.</div>
+            </div>
+            <button class="btn-nav" onclick="nextPage(1)">PÁG. ANTERIOR</button>
+            <button class="btn-nav" onclick="nextPage(3)">PÁG. SIGUIENTE</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h1>Nuestros Momentos</h1>
+            <p class="cursive">Instantes que guardo en el corazón</p>
+            
+            <div class="gallery-grid">
+                <img src="foto1.jpg" alt="Momento 1" class="gallery-img">
+                <img src="foto2.jpg" alt="Momento 2" class="gallery-img">
+                <img src="foto3.jpg" alt="Momento 3" class="gallery-img">
+                <img src="foto4.jpg" alt="Momento 4" class="gallery-img">
+            </div>
+
+            <p style="font-weight: bold; color: var(--dark-pink);">Un pequeño mensaje para ti:</p>
+            <video controls>
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-nav" onclick="nextPage(2)">PÁG. ANTERIOR</button>
+                <button class="btn-nav" onclick="nextPage(4)">PÁG. SIGUIENTE</button>
+            </div>
+        </div>
+
+        <div class="page" id="p4">
+            <h1>La gran pregunta</h1>
+            <p>Con el corazón en la mano...</p>
+            <h2 class="cursive" style="font-size: 2.5rem;">¿Quieres ser mi San Valentín?</h2>
+            <button class="btn-resp" onclick="alert('¡Dijo que sí! ❤️')">OBVIO, LO ESTABA ESPERANDO</button>
+            <button class="btn-resp" onclick="alert('¡Siii! Por supuestooo 😍')">¡SÍ! POR SUPUESTOOO</button>
+            <button class="btn-nav" onclick="nextPage(3)">PÁG. ANTERIOR</button>
+        </div>
+
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }, 5000);
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + num).classList.add('active');
+            window.scrollTo(0, 0); // Para que suba al inicio al cambiar de página
+        }
+    </script>
+</body>
+</html>
