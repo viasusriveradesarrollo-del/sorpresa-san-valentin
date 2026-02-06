@@ -52,6 +52,7 @@
             display: none; padding: 20px;
             max-width: 400px; margin: auto;
             text-align: center;
+            padding-bottom: 50px;
         }
 
         .page { display: none; background: white; border: 4px double var(--main-pink); padding: 20px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-top: 20px; }
@@ -69,10 +70,20 @@
         /* --- ESTILOS DE MOMENTOS (FOTOS Y VIDEO) --- */
         .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
         .gallery-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 2px solid var(--main-pink); }
-        video { width: 100%; border-radius: 10px; border: 2px solid var(--main-pink); margin-top: 10px; }
+        video { width: 100%; border-radius: 10px; border: 2px solid var(--main-pink); margin-top: 10px; background: black;}
 
-        .btn-resp { display: block; width: 100%; padding: 15px; margin: 10px 0; border: 2px solid var(--dark-pink); border-radius: 25px; background: white; color: var(--dark-pink); font-weight: bold; text-decoration: none; cursor: pointer; }
+        .btn-resp { display: block; width: 100%; padding: 15px; margin: 15px 0; border: 2px solid var(--dark-pink); border-radius: 25px; background: white; color: var(--dark-pink); font-weight: bold; text-decoration: none; cursor: pointer; transition: 0.3s; }
+        .btn-no { border-color: #999; color: #555; font-size: 0.9rem; }
         .btn-nav { background: var(--main-pink); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; font-weight: bold; }
+
+        /* Mensaje final oculto */
+        #final-message {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.95); z-index: 1000;
+            flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .final-content { padding: 20px; animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popUp { from { transform: scale(0); } to { transform: scale(1); } }
 
     </style>
 </head>
@@ -81,6 +92,14 @@
     <div id="loader">
         <div class="heart-loader"></div>
         <p style="margin-top: 60px; color: var(--dark-pink);">Analizando nuestra química...</p>
+    </div>
+
+    <div id="final-message">
+        <div class="final-content">
+            <h1 style="font-size: 4rem;">❤️</h1>
+            <h2 id="msg-title">¡TE AMO!</h2>
+            <p id="msg-body">Gracias por hacerme el hombre más feliz.</p>
+        </div>
     </div>
 
     <div class="container" id="main-content">
@@ -122,7 +141,7 @@
             </div>
 
             <p style="font-weight: bold; color: var(--dark-pink);">Un pequeño mensaje para ti:</p>
-            <video controls>
+            <video controls playsinline webkit-playsinline>
                 <source src="video.mp4" type="video/mp4">
                 Tu navegador no soporta videos.
             </video>
@@ -137,14 +156,27 @@
             <h1>La gran pregunta</h1>
             <p>Con el corazón en la mano...</p>
             <h2 class="cursive" style="font-size: 2.5rem;">¿Quieres ser mi San Valentín?</h2>
-            <button class="btn-resp" onclick="alert('¡Dijo que sí! ❤️')">OBVIO, LO ESTABA ESPERANDO</button>
-            <button class="btn-resp" onclick="alert('¡Siii! Por supuestooo 😍')">¡SÍ! POR SUPUESTOOO</button>
+            
+            <button class="btn-resp" style="background-color: #fff0f5; border: 3px solid #ff1493; color: #ff1493;" onclick="enviarRespuesta('SI')">
+                ¡SÍ! POR SUPUESTOOO 😍
+            </button>
+
+            <button class="btn-resp btn-no" onclick="enviarRespuesta('NO')">
+                No, no quiero 😔
+            </button>
+
             <button class="btn-nav" onclick="nextPage(3)">PÁG. ANTERIOR</button>
         </div>
 
     </div>
 
     <script>
+        // -----------------------------------------------------
+        // IMPORTANTE: PEGA AQUÍ TU LINK DE FORMSPREE
+        const FORMSPREE_URL = "https://formspree.io/f/xykdykwj"; 
+        // Ejemplo: "https://formspree.io/f/mqkbrzaa"
+        // -----------------------------------------------------
+
         setTimeout(() => {
             document.getElementById('loader').style.display = 'none';
             document.getElementById('main-content').style.display = 'block';
@@ -153,7 +185,50 @@
         function nextPage(num) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById('p' + num).classList.add('active');
-            window.scrollTo(0, 0); // Para que suba al inicio al cambiar de página
+            window.scrollTo(0, 0);
+        }
+
+        function enviarRespuesta(respuesta) {
+            
+            // 1. Mostrar mensaje en pantalla inmediatamente para ella
+            const msgDiv = document.getElementById('final-message');
+            const title = document.getElementById('msg-title');
+            const body = document.getElementById('msg-body');
+            
+            msgDiv.style.display = 'flex'; // Mostrar overlay
+
+            if(respuesta === 'SI') {
+                title.innerText = "¡SABÍA QUE SÍ! ❤️";
+                body.innerText = "Te amo demasiado, prepárate para el mejor 14 de febrero.";
+                // Efecto visual extra (opcional)
+                launchConfetti(); 
+            } else {
+                title.innerText = "💔";
+                body.innerText = "Entiendo... gracias por ver la carta.";
+            }
+
+            // 2. Enviar notificación "silenciosa" a ti (usando Formspree)
+            fetch(FORMSPREE_URL, {
+                method: "POST",
+                body: JSON.stringify({ 
+                    message: "ELLA RESPONDIÓ: " + respuesta,
+                    fecha: new Date().toLocaleString()
+                }),
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                }
+            }).then(response => {
+                console.log("Notificación enviada");
+            }).catch(error => {
+                console.log("Error enviando notificación");
+            });
+        }
+
+        // Función simple de confeti (solo visual)
+        function launchConfetti() {
+            // Un efecto simple de alegría
+            document.body.style.overflow = 'hidden';
         }
     </script>
 </body>
